@@ -1,8 +1,8 @@
 package = "compat53"
 version = "scm-1"
 source = {
-   url = "https://github.com/lunarmodules/lua-compat-5.3/archive/master.zip",
-   dir = "lua-compat-5.3-master",
+   url = "git+https://github.com/andrewstarks/lua-compat-5.3.git",
+   branch = "lua55",
 }
 description = {
    summary = "Compatibility module providing Lua-5.3-style APIs for Lua 5.2 and 5.1",
@@ -19,16 +19,17 @@ dependencies = {
    "lua >= 5.1, < 5.6",
    --"struct" -- make Roberto's struct module optional
 }
+-- Lua-only build: on Lua 5.5 the C backports (utf8/table/string/io) are
+-- redundant — those libraries are native — and compiling Lua's own pre-5.5
+-- lib sources against the 5.5 C API is needless risk. Consumers on 5.5
+-- (e.g. lua-http) need only the Lua-side compat53 modules, which no-op what
+-- 5.5 already provides.
 build = {
    type = "builtin",
    modules = {
       ["compat53.init"] = "compat53/init.lua",
       ["compat53.module"] = "compat53/module.lua",
       ["compat53.file_mt"] = "compat53/file_mt.lua",
-      ["compat53.utf8"] = "lutf8lib.c",
-      ["compat53.table"] = "ltablib.c",
-      ["compat53.string"] = "lstrlib.c",
-      ["compat53.io"] = "liolib.c",
    }
 }
 
